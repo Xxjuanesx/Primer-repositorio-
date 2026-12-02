@@ -13,4 +13,8 @@ Podrá funcionar en móvil y escritorio.
 
 ## Uso  
 
+## Estado de el proyecto
+
+Actualmente estoy desarrollando el proyecto.  
+
 ## Pruebas
