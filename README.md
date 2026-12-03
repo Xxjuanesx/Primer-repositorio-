@@ -1,4 +1,4 @@
-### TaskFlow
+# TaskFlow
 
 Va a ser una aplicación que se encargue de ayudarnos a mantener ordenadas nuestras tareas 
 
@@ -13,7 +13,7 @@ Podrá funcionar en móvil y escritorio.
 
 ## Uso  
 
-## Estado de el proyecto
+## Estado del proyecto
 
 Actualmente estoy desarrollando el proyecto.  
 
