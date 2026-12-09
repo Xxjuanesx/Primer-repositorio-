@@ -16,9 +16,7 @@
         <section>
             <h2>Tareas</h2>
             <button>Filtro</button>
-            <button>Añadir
-                <form action="/index.html/Añadir" method="post"></form>
-            </button>
+            <button>Añadir</button>
             <button>Eliminar</button>
             <ul>
                 <li><input type="checkbox" id="tarea1">
@@ -48,19 +46,19 @@
 
         </aside>
         <section>
-            <h3>Formulario de Añadir</h3>
-            <form action="/index.html/Añadir" method="post">
-                <label for="Nombre tarea">Nombre tarea:</label>
-                <input type="text" name="Nombre de la tarea" required>
+            <h2>Formulario de Añadir</h2>
+            <form>
+                <label for="tareanombre">Nombre tarea:</label>
+                <input type="text" id="tareanombre" required>
 
-                <label for="Fechas">Fecha inicio</label>
-                <input type="date" name="Fecha inicio">
+                <label for="fechainicio">Fecha inicio</label>
+                <input type="date" id="fechainicio">
 
-                <label for="Fechas">fecha fin</label>
-                <input type="date" name="Fecha fin">
-                
-                <label for="Tarea">Tarea:</label>
-                <textarea></textarea>
+                <label for="fechainicio">Fecha fin</label>
+                <input type="date" id="fechafin">
+
+                <label for="detalles">Detalles de tarea:</label>
+                <textarea id="detalles"></textarea> 
 
                 <button type="submit">Enviar</button>
 
