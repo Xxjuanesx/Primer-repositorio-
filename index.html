@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow</title>
+</head>
+
+<body>
+    <header>
+        <h1>TaskFlow</h1>
+
+    </header>
+    <main>
+        <section>
+            <h2>Tareas</h2>
+            <button>Filtro</button>
+            <fieldset>
+                <legend>Marcada</legend>
+
+                <input type="radio" id="todas" name="casillas">
+                <label for="todas">Todas las tareas</label>
+
+                <input type="radio" id="completadas" name="casillas">
+                <label for="completadas">Tareas completadas</label>
+
+                <input type="radio" id="finalizadas" name="casillas">
+                <label for="finalizadas">Tareas finalizadas</label>
+
+            </fieldset>
+            <button>Añadir</button>
+            <button>Eliminar</button>
+            <fieldset>
+                <legend>Selecciona una o varias tareas</legend>
+                <ul>
+                    <li><input type="checkbox" id="tarea1" name="tick">
+                        <label for="tarea1">Primera tarea </label>
+                    </li>
+
+                    <li><input type="checkbox" id="tarea2" name="tick">
+                        <label for="tarea2">Segunda tarea</label>
+                    </li>
+                </ul>
+                <button>Finalizar</button>
+            </fieldset>
+
+        </section>
+
+        <aside>
+            <h2>Estadísticas</h2>
+            <dl>
+                <dt>Total</dt>
+                <dd>4</dd>
+
+                <dt>Pendientes</dt>
+                <dd>2</dd>
+
+                <dt>Completadas</dt>
+                <dd>2</dd>
+
+                <dt>Porcentaje completado</dt>
+                <dd>50%</dd>
+            </dl>
+
+        </aside>
+        <section>
+            <h2>Formulario de Añadir</h2>
+            <form>
+                <label for="tareanombre">Nombre tarea:</label>
+                <input type="text" id="tareanombre" name="tareanombre" required>
+
+                <label for="fechainicio">Fecha inicio</label>
+                <input type="date" id="fechainicio" name="fechainicio">
+
+                <label for="fechafin">Fecha fin</label>
+                <input type="date" id="fechafin" name="fechafin">
+
+                <label for="detalles">Detalles de tarea:</label>
+                <textarea id="detalles" name="detalles"></textarea>
+
+                <button type="submit">Enviar</button>
+
+            </form>
+        </section>
+        <section>
+            <h2> Primera tarea</h2>
+            <dl>
+
+                <dt>Estado</dt>
+                <dd>Pendiente</dd>
+
+
+                <dt>Fecha inicio</dt>
+                <dd>01/12/2026</dd>
+
+                <dt>Fecha fin</dt>
+                <dd>15/12/2026</dd>
+
+                <dt>Detalles de la tarea</dt>
+                <dd>Deberás realizar una revisión del último script que te hemos enviado y también tendrás que
+                    redactar un correo para el departamento de ventas.</dd>
+
+            </dl>
+
+        </section>
+    </main>
+    <template id="plantilla-tarea">
+        <li><input type="checkbox">
+            <label>Primera tarea</label>
+        </li>
+    </template>
+</body>
+
+</html>
