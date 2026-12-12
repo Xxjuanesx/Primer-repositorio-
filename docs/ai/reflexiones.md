@@ -1,3 +1,16 @@
 # REFLEXIONES
 
-En reflexiones estare poniendo lo que vendria a ser mi opinión en lo que este realizando/
+## Aquí en reflexiones estare poniendo mis opiniones conforme vaya haciendo prompts y los compare.
+
+Despues de haber creado mi primer prompt y haberselo dado a los dos chats (chatGpt y Claude) el resultado obtenido fue el esperado por los criterios expuestos.
+
+Creo que al hacer los parametros no fui lo suficiente claro y espere cosas que no dije, yo esperaba que las dos respuestas fueran mas o menos largas y
+explicaran de una forma dinamica, chatgpt lo hizo porque creo que es su forma habitual, claude fue mas directo al grano tambien creo que es porque es su forma
+normal.
+
+Ahora se que debí ser mas claro al momento de escribir y exigir una longitud, pude haber dicho que linea=reglón de esta manera creo que claude podria haber
+dicho mas de lo que dijo.
+
+En la parte de "textos largos" debí poner algo como "cada explicación deberá tener un maxímo de 5 reglones pero puede estar separada por espacios para poder escribir mas y seguirá siendo la misma explicación"
+
+"Impresión personal" creo que ChatGpt fue mas cercana y amigable en su respuesta.
