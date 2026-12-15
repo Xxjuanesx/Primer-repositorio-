@@ -2,6 +2,8 @@
 
 ## Aquí en reflexiones estare poniendo mis opiniones conforme vaya haciendo prompts y los compare.
 
+### PRIMER PROMT
+
 Despues de haber creado mi primer prompt y haberselo dado a los dos chats (chatGpt y Claude) el resultado obtenido fue el esperado por los criterios expuestos.
 
 Creo que al hacer los parametros no fui lo suficiente claro y espere cosas que no dije, yo esperaba que las dos respuestas fueran mas o menos largas y
@@ -14,3 +16,10 @@ dicho mas de lo que dijo.
 En la parte de "textos largos" debí poner algo como "cada explicación deberá tener un maxímo de 5 reglones pero puede estar separada por espacios para poder escribir mas y seguirá siendo la misma explicación"
 
 "Impresión personal" creo que ChatGpt fue mas cercana y amigable en su respuesta.
+
+### SEGUNDO PROMPT
+
+Despues de haber creado y pasado a los chats.
+
+Las respuestas fueron buenas y los resultados tambien, las dos IA tuvierón errores y los deje expuestos en la tabla de criterios.
+
