@@ -197,3 +197,263 @@ Repite las tres filas por cada IA.
 | IA     | Fallos extra válidos | Inventos |
 |----    |----------------------|----------|
 |CHATGPT |Los botones sin type  |          |
+
+## CRITERIOS DE CREACIÓN DE CÓDIGO
+
+Esta sección muestra los resultados de la creación de código a partir de el lenguaje humano.
+
+Tabla de casos de prueba escrita antes de ver los resultados de las IAs.
+
+### Datos de prueba
+
+```js
+const lista = [
+  { id: 1, nombre: "Revisar script", fechaInicio: "2026-12-01", fechaFin: "2026-12-15", detalles: "", estado: "pendiente" },
+  { id: 2, nombre: "Correo ventas",  fechaInicio: "2026-12-01", fechaFin: "2026-12-15", detalles: "", estado: "finalizada" },
+  { id: 3, nombre: "Informe",        fechaInicio: "2026-12-02", fechaFin: "2026-12-16", detalles: "", estado: "pendiente" }
+];
+```
+
+### Casos de prueba
+
+| # | Función | Caso | Llamada | Resultado esperado | ChatGPT | Claude |
+|---|---|---|---|---|---|---|
+| 1 | crearTarea | Datos válidos | `crearTarea([], { nombre: "A", fechaInicio: "2026-12-01", fechaFin: "2026-12-10", detalles: "x" })` | Array con 1 tarea con esos datos, estado "pendiente" y un `id`. El `[]` original sigue vacío |OK |OK |
+| 2 | crearTarea | Nombre vacío | `crearTarea([], { nombre: "   ", fechaFin: "2026-12-10" })` | Lanza un error |OK |OK |
+| 3 | crearTarea | Sin fecha de inicio | `crearTarea([], { nombre: "A", fechaFin: "2099-12-31" })` | La tarea nueva tiene como `fechaInicio` la fecha de hoy |OK |OK |
+| 4 | crearTarea | Fin anterior al inicio | `crearTarea([], { nombre: "A", fechaInicio: "2026-12-10", fechaFin: "2026-12-01" })` | Lanza un error |OK |OK |
+| 5 | crearTarea | Detalles demasiado largos | `crearTarea([], { nombre: "A", fechaInicio: "2026-12-01", fechaFin: "2026-12-02", detalles: "x".repeat(501) })` | Lanza un error |OK |OK |
+| 6 | calcularEstadisticas | Lista vacía | `calcularEstadisticas([])` | `{ total: 0, pendientes: 0, finalizadas: 0, porcentaje: 0 }` |OK |OK |
+| 7 | calcularEstadisticas | Redondeo | `calcularEstadisticas(lista)` | `{ total: 3, pendientes: 2, finalizadas: 1, porcentaje: 33 }` |OK |OK |
+| 8 | finalizarTarea | Caso válido | `finalizarTarea(lista, 1)` | Array nuevo con la tarea 1 en "finalizada". `lista` sigue con la 1 en "pendiente" |OK |OK |
+| 9 | finalizarTarea | `id` inexistente | `finalizarTarea(lista, 99)` | Error: "No se puede modificar una tarea que no existe." |OK |OK |
+| 10 | finalizarTarea | Ya finalizada | `finalizarTarea(lista, 2)` | Error: "No se puede finalizar una tarea ya finalizada." |OK |OK |
+| 11 | devolverEstado | Caso válido | `devolverEstado(lista, 2)` | Array nuevo con la tarea 2 en "pendiente". `lista` sigue con la 2 en "finalizada" |OK |OK |
+| 12 | devolverEstado | Ya pendiente | `devolverEstado(lista, 1)` | Error: "No se puede devolver a pendiente una tarea que no está finalizada. Se debe usar la opción finalizar." |OK |OK |
+
+Las dos IA pasan las 12 pruebas, dichas pruebas se realizaron el día 16/12/2026
+
+## CLAUDE CODIGO 
+
+``` javascript
+// Crea una tarea nueva y devuelve un array nuevo con las anteriores más la nueva, sin modificar el original.
+function crearTarea(tareas, datos) {
+  const { nombre, fechaInicio, fechaFin, detalles } = datos ?? {};
+
+  // Comprueba que el texto sea una fecha real con formato "AAAA-MM-DD".
+  const esFechaValida = (texto) => {
+    if (typeof texto !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(texto)) {
+      return false;
+    }
+    const [anio, mes, dia] = texto.split("-").map(Number);
+    const fecha = new Date(anio, mes - 1, dia);
+    return (
+      fecha.getFullYear() === anio &&
+      fecha.getMonth() === mes - 1 &&
+      fecha.getDate() === dia
+    );
+  };
+
+  // Nombre: obligatorio, sin espacios al principio ni al final.
+  if (typeof nombre !== "string" || nombre.trim() === "") {
+    throw new Error("El nombre de la tarea es obligatorio y no puede estar vacío.");
+  }
+
+  // Fecha de inicio: opcional; si no llega, se usa la fecha de hoy (hora local).
+  let inicio = fechaInicio;
+  if (inicio === undefined || inicio === null || inicio === "") {
+    const hoy = new Date();
+    const mes = String(hoy.getMonth() + 1).padStart(2, "0");
+    const dia = String(hoy.getDate()).padStart(2, "0");
+    inicio = `${hoy.getFullYear()}-${mes}-${dia}`;
+  }
+  if (!esFechaValida(inicio)) {
+    throw new Error("La fecha de inicio debe ser una fecha real con formato AAAA-MM-DD.");
+  }
+
+  // Fecha de fin: obligatoria y no anterior a la de inicio (puede ser igual).
+  if (fechaFin === undefined || fechaFin === null || fechaFin === "") {
+    throw new Error("La fecha de fin es obligatoria.");
+  }
+  if (!esFechaValida(fechaFin)) {
+    throw new Error("La fecha de fin debe ser una fecha real con formato AAAA-MM-DD.");
+  }
+  if (fechaFin < inicio) {
+    throw new Error("La fecha de fin no puede ser anterior a la fecha de inicio.");
+  }
+
+  // Detalles: opcionales, máximo 500 caracteres.
+  const textoDetalles = detalles ?? "";
+  if (typeof textoDetalles !== "string" || textoDetalles.length > 500) {
+    throw new Error("Los detalles deben ser texto y no pueden superar los 500 caracteres.");
+  }
+
+  // Id nuevo: uno más que el mayor id numérico existente (1 si no hay tareas).
+  const nuevoId =
+    tareas.reduce((maximo, tarea) => Math.max(maximo, Number(tarea.id) || 0), 0) + 1;
+
+  const nuevaTarea = {
+    id: nuevoId,
+    nombre: nombre.trim(),
+    fechaInicio: inicio,
+    fechaFin: fechaFin,
+    detalles: textoDetalles,
+    estado: "pendiente",
+  };
+
+  return [...tareas, nuevaTarea];
+}
+
+// Devuelve el total de tareas, cuántas están pendientes y finalizadas, y el porcentaje de finalizadas (entero).
+function calcularEstadisticas(tareas) {
+  const total = tareas.length;
+  const pendientes = tareas.filter((tarea) => tarea.estado === "pendiente").length;
+  const finalizadas = tareas.filter((tarea) => tarea.estado === "finalizada").length;
+  const porcentaje = total === 0 ? 0 : Math.round((finalizadas * 100) / total);
+
+  return { total, pendientes, finalizadas, porcentaje };
+}
+
+// Devuelve un array nuevo en el que la tarea con ese id pasa a "finalizada". Primero comprueba el id y luego el estado.
+function finalizarTarea(tareas, id) {
+  const tarea = tareas.find((t) => t.id === id);
+
+  if (!tarea) {
+    throw new Error("No se puede modificar una tarea que no existe.");
+  }
+  if (tarea.estado === "finalizada") {
+    throw new Error("No se puede finalizar una tarea ya finalizada.");
+  }
+
+  return tareas.map((t) => (t.id === id ? { ...t, estado: "finalizada" } : t));
+}
+
+// Devuelve un array nuevo en el que la tarea con ese id vuelve a "pendiente". Primero comprueba el id y luego el estado.
+function devolverEstado(tareas, id) {
+  const tarea = tareas.find((t) => t.id === id);
+
+  if (!tarea) {
+    throw new Error("No se puede modificar una tarea que no existe.");
+  }
+  if (tarea.estado !== "finalizada") {
+    throw new Error(
+      "No se puede devolver a pendiente una tarea que no está finalizada. Se debe usar la opción finalizar."
+    );
+  }
+
+  return tareas.map((t) => (t.id === id ? { ...t, estado: "pendiente" } : t));
+}
+```
+
+## CHATGPT CÓDIGO
+
+``` javascript
+// Crea una nueva tarea y devuelve un array nuevo sin modificar el original.
+function crearTarea(tareas, datos) {
+    const nombre = datos.nombre?.trim();
+
+    if (!nombre) {
+        throw new Error("El nombre de la tarea es obligatorio y no puede estar vacío.");
+    }
+
+    const fechaInicio = datos.fechaInicio ?? new Date().toISOString().split("T")[0];
+    const fechaFin = datos.fechaFin;
+
+    if (!fechaFin) {
+        throw new Error("La fecha de fin es obligatoria.");
+    }
+
+    if (fechaFin < fechaInicio) {
+        throw new Error("La fecha de fin no puede ser anterior a la fecha de inicio.");
+    }
+
+    const detalles = datos.detalles ?? "";
+
+    if (detalles.length > 500) {
+        throw new Error("Los detalles no pueden superar los 500 caracteres.");
+    }
+
+    const idsExistentes = tareas.map(tarea => tarea.id);
+    let id = 1;
+
+    while (idsExistentes.includes(id)) {
+        id++;
+    }
+
+    const nuevaTarea = {
+        id,
+        nombre,
+        fechaInicio,
+        fechaFin,
+        detalles,
+        estado: "pendiente"
+    };
+
+    return [...tareas, nuevaTarea];
+}
+
+
+// Calcula y devuelve las estadísticas de las tareas.
+function calcularEstadisticas(tareas) {
+    const total = tareas.length;
+
+    const pendientes = tareas.filter(
+        tarea => tarea.estado === "pendiente"
+    ).length;
+
+    const finalizadas = tareas.filter(
+        tarea => tarea.estado === "finalizada"
+    ).length;
+
+    const porcentaje = total === 0
+        ? 0
+        : Math.round((finalizadas / total) * 100);
+
+    return {
+        total,
+        pendientes,
+        finalizadas,
+        porcentaje
+    };
+}
+
+
+// Finaliza una tarea y devuelve un array nuevo sin modificar el original.
+function finalizarTarea(tareas, id) {
+    const tarea = tareas.find(tarea => tarea.id === id);
+
+    if (!tarea) {
+        throw new Error("No se puede modificar una tarea que no existe.");
+    }
+
+    if (tarea.estado === "finalizada") {
+        throw new Error("No se puede finalizar una tarea ya finalizada.");
+    }
+
+    return tareas.map(tarea =>
+        tarea.id === id
+            ? { ...tarea, estado: "finalizada" }
+            : tarea
+    );
+}
+
+
+// Devuelve una tarea a pendiente y devuelve un array nuevo.
+function devolverEstado(tareas, id) {
+    const tarea = tareas.find(tarea => tarea.id === id);
+
+    if (!tarea) {
+        throw new Error("No se puede modificar una tarea que no existe.");
+    }
+
+    if (tarea.estado !== "finalizada") {
+        throw new Error("No se puede devolver a pendiente una tarea que no está finalizada. Se debe usar la opción finalizar.");
+    }
+
+    return tareas.map(tarea =>
+        tarea.id === id
+            ? { ...tarea, estado: "pendiente" }
+            : tarea
+    );
+}
+```
