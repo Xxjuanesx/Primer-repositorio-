@@ -23,3 +23,8 @@ Despues de haber creado y pasado a los chats.
 
 Las respuestas fueron buenas y los resultados tambien, las dos IA tuvierón errores y los deje expuestos en la tabla de criterios.
 
+### TERCER PROMPT
+
+Me costo un poco hacer el código con lenguaje humano pero al finalizarlo entendí que es lo que tenia que aprender y funciono.
+
+A diferencia de el primer prompt este fue mucho mas especifico con los resultados esperados y por eso creo que las dos IA fueron capaces de acertar en todas las pruebas realizadas.
