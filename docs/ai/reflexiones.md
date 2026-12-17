@@ -1,8 +1,8 @@
 # REFLEXIONES
 
-## Aquí en reflexiones estare poniendo mis opiniones conforme vaya haciendo prompts y los compare.
+Aquí en reflexiones estare poniendo mis opiniones conforme vaya haciendo prompts y los compare.
 
-### PRIMER PROMT
+## PRIMER PROMT
 
 Despues de haber creado mi primer prompt y haberselo dado a los dos chats (chatGpt y Claude) el resultado obtenido fue el esperado por los criterios expuestos.
 
@@ -17,7 +17,7 @@ En la parte de "textos largos" debí poner algo como "cada explicación deberá 
 
 "Impresión personal" creo que ChatGpt fue mas cercana y amigable en su respuesta.
 
-### SEGUNDO PROMPT
+## SEGUNDO PROMPT
 
 Despues de haber creado y pasado a los chats.
 
