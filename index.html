@@ -19,11 +19,11 @@
             <fieldset>
                 <legend>Marcada</legend>
 
-                <input type="radio" id="todas" name="casillas">
+                <input type="radio" id="todas" name="casillas" checked>
                 <label for="todas">Todas las tareas</label>
 
-                <input type="radio" id="completadas" name="casillas">
-                <label for="completadas">Tareas completadas</label>
+                <input type="radio" id="pendientes" name="casillas">
+                <label for="pendientes">Tareas pendientes</label>
 
                 <input type="radio" id="finalizadas" name="casillas">
                 <label for="finalizadas">Tareas finalizadas</label>
@@ -56,7 +56,7 @@
                 <dt>Pendientes</dt>
                 <dd>2</dd>
 
-                <dt>Completadas</dt>
+                <dt>Finalizadas</dt>
                 <dd>2</dd>
 
                 <dt>Porcentaje completado</dt>
@@ -74,7 +74,7 @@
                 <input type="date" id="fechainicio" name="fechainicio">
 
                 <label for="fechafin">Fecha fin</label>
-                <input type="date" id="fechafin" name="fechafin">
+                <input type="date" id="fechafin" name="fechafin" required>
 
                 <label for="detalles">Detalles de tarea:</label>
                 <textarea id="detalles" name="detalles"></textarea>
