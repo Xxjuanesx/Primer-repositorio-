@@ -34,14 +34,7 @@
             <button>Eliminar</button>
             <fieldset>
                 <legend>Selecciona una o varias tareas</legend>
-                <ul>
-                    <li><input type="checkbox" id="tarea1" name="tick">
-                        <label for="tarea1">Primera tarea </label>
-                    </li>
-
-                    <li><input type="checkbox" id="tarea2" name="tick">
-                        <label for="tarea2">Segunda tarea</label>
-                    </li>
+                <ul id="lista-tareas">
                 </ul>
                 <button>Finalizar</button>
             </fieldset>
@@ -52,16 +45,16 @@
             <h2>Estadísticas</h2>
             <dl>
                 <dt>Total</dt>
-                <dd>4</dd>
+                <dd id="stat-total">4</dd>
 
                 <dt>Pendientes</dt>
-                <dd>2</dd>
+                <dd id="stat-pendientes">2</dd>
 
                 <dt>Finalizadas</dt>
-                <dd>2</dd>
+                <dd id="stat-finalizadas">2</dd>
 
                 <dt>Porcentaje completado</dt>
-                <dd>50%</dd>
+                <dd id="stat-porcentaje">50%</dd>
             </dl>
 
         </aside>
@@ -83,6 +76,7 @@
                 <button type="submit">Enviar</button>
 
             </form>
+            <p id="mensaje-error" role="alert"></p>
         </section>
         <section>
             <h2> Primera tarea</h2>
@@ -111,6 +105,8 @@
             <label>Primera tarea</label>
         </li>
     </template>
+    <script src="src/tareas.js"></script>
+    <script src="app.js"></script>
 </body>
 
 </html>

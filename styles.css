@@ -206,3 +206,9 @@ input[type="checkbox"]:focus {
         font-size: 1.7rem;
     }
 }
+
+#mensaje-error {
+    min-height: 1.4em;
+    margin: 0.75rem 0 0;
+    color: #ffb4b4;
+}
