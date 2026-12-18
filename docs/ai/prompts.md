@@ -102,3 +102,30 @@ Reglas:
 
 ENTREGA
 Las cuatro funciones en un único bloque de código JavaScript, con un comentario breve encima de cada una. No añadas ejemplos de uso.
+
+## CUARTO PROMPT DISEÑO CSS DE TASKFLOW CON EL AGENTE
+
+Contexto: estoy haciendo TaskFlow, una app de tareas en HTML, CSS y JavaScript. Ahora toca el diseño. Mi HTML está en @index.html.
+
+Tarea:
+
+1. Crea un archivo styles.css en la raíz del proyecto y enlázalo desde index.html con una etiqueta ``<link>`` dentro del ``<head>``.
+
+2. En styles.css:
+   - Define variables CSS en :root para los colores y la tipografía.
+   - Organiza la página con Flexbox: en escritorio, la lista de tareas y el panel de estadísticas van en columnas, y el formulario y los detalles de la tarea van debajo.
+   - Añade media queries para que en móvil (hasta unos 600 px) todo quede en una sola columna.
+   - Añade estados :hover y :focus a los botones y a los campos del formulario.
+3. Estilo: estética de fantasía oscura, como un RPG de mazmorras: fondo casi negro, acentos en rojo sangre y dorado envejecido, bordes marcados y un ligero brillo al pasar el ratón. Con personalidad, pero sin pasarse: tiene que seguir siendo legible y con buen contraste entre texto y fondo. Tipografía de fantasía para los títulos (por ejemplo Cinzel, de Google Fonts) y una fuente clara para el texto normal.
+
+Reglas:
+
+- No cambies los id, los name, los textos ni la estructura del HTML. El JavaScript los usará después. Solo puedes añadir el ``<link>`` y, si hace falta, atributos class.
+- No modifiques src/tareas.js ni la carpeta docs.
+- Antes de editar, dime en una lista corta qué vas a cambiar en cada archivo.
+
+### Resultado
+
+- Qué hizo bien: Hizo styles.css con la idea que tenia y solamente toco el index para crear ``<link rel="stylesheet" href="styles.css">``
+- Qué hay que tener en cuenta: Los limites del agente.
+- Cómo lo revisé: Utilice el comando git --no-pager diff index.html para ver los cambios que había hecho el bot en el index.
