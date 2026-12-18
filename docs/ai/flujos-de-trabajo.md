@@ -72,3 +72,5 @@
 | Para cambiar algo, copiaba el código al chat y lo volvía a pegar | Selecciono la función, la añado al chat y veo el cambio marcado en el archivo para aceptarlo (Keep) o deshacerlo (Undo) |
 
 Precaución: el agente puede cambiar más de lo que pido (tocó los mensajes de error de `crearTarea`), así que reviso siempre el cambio antes de aceptarlo.
+
+Con el cuarto prompt el agente cambio dos archivos a la vez que fueron index.html y styles.css, luego para revisar que realizo correctamente el promt con las instrucciones que se le dio use el comando git --no-pager diff index.html.
