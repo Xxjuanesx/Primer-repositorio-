@@ -1,6 +1,32 @@
 // Lista de tareas en memoria. Las funciones de tareas.js no la modifican: devuelven un array nuevo.
 let tareas = [];
 
+const CLAVE_TAREAS = "taskflow-tareas";
+
+// Guarda el array de tareas en el navegador.
+function guardarTareas() {
+    localStorage.setItem(CLAVE_TAREAS, JSON.stringify(tareas));
+}
+
+// Lee las tareas guardadas. Si no hay nada, o el contenido no sirve, devuelve una lista vacía.
+function cargarTareas() {
+    try {
+        const guardado = localStorage.getItem(CLAVE_TAREAS);
+        if (!guardado) {
+            return [];
+        }
+
+        const leidas = JSON.parse(guardado);
+        if (!Array.isArray(leidas)) {
+            return [];
+        }
+
+        return leidas;
+    } catch (error) {
+        return [];
+    }
+}
+
 const formulario = document.querySelector("form");
 const listaTareas = document.querySelector("#lista-tareas");
 const plantillaTarea = document.querySelector("#plantilla-tarea");
@@ -94,6 +120,7 @@ function finalizarMarcadas() {
         tareas = finalizarTarea(tareas, id);
     }
 
+    guardarTareas();
     actualizarPantalla();
 }
 
@@ -110,6 +137,7 @@ function eliminarMarcadas() {
         tareas = eliminarTarea(tareas, id);
     }
 
+    guardarTareas();
     actualizarPantalla();
 }
 
@@ -121,6 +149,7 @@ formulario.addEventListener("submit", function (evento) {
     try {
         tareas = crearTarea(tareas, leerFormulario());
         formulario.reset();
+        guardarTareas();
         actualizarPantalla();
     } catch (error) {
         mostrarError(error.message);
@@ -130,5 +159,6 @@ formulario.addEventListener("submit", function (evento) {
 document.querySelector("#boton-finalizar").addEventListener("click", finalizarMarcadas);
 document.querySelector("#boton-eliminar").addEventListener("click", eliminarMarcadas);
 
-// Al cargar, la lista está vacía y las estadísticas deben mostrarlo.
+// Al abrir la página, se recuperan las tareas guardadas y se pintan.
+tareas = cargarTareas();
 actualizarPantalla();
