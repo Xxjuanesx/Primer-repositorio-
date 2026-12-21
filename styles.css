@@ -212,3 +212,21 @@ input[type="checkbox"]:focus {
     margin: 0.75rem 0 0;
     color: #ffb4b4;
 }
+
+.tarea-finalizada label {
+    color: var(--texto-suave);
+    text-decoration: line-through;
+}
+
+.tarea-finalizada::after {
+    content: "✓";
+    margin-left: 0.4rem;
+    color: var(--dorado-claro);
+}
+
+#aviso-eliminar,
+#aviso-finalizar {
+    min-height: 1.4em;
+    margin: 0.35rem 0 0.5rem;
+    color: #ffb4b4;
+}

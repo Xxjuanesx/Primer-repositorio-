@@ -5,6 +5,8 @@ const formulario = document.querySelector("form");
 const listaTareas = document.querySelector("#lista-tareas");
 const plantillaTarea = document.querySelector("#plantilla-tarea");
 const mensajeError = document.querySelector("#mensaje-error");
+const avisoEliminar = document.querySelector("#aviso-eliminar");
+const avisoFinalizar = document.querySelector("#aviso-finalizar");
 
 // Lee los campos del formulario y los deja en el objeto que espera crearTarea.
 function leerFormulario() {
@@ -31,6 +33,10 @@ function pintarLista() {
         etiqueta.setAttribute("for", idCasilla);
         etiqueta.textContent = tarea.nombre;
 
+        if (tarea.estado === "finalizada") {
+            fila.querySelector("li").classList.add("tarea-finalizada");
+        }
+
         listaTareas.appendChild(fila);
     }
 }
@@ -54,19 +60,75 @@ function mostrarError(texto) {
     mensajeError.textContent = texto;
 }
 
+// Vacía el aviso del formulario y los de los dos botones.
+function borrarAvisos() {
+    mensajeError.textContent = "";
+    avisoEliminar.textContent = "";
+    avisoFinalizar.textContent = "";
+}
+
+// Ids de las casillas marcadas. El id del HTML es "tarea-" más el id de la tarea.
+function idsMarcados() {
+    const casillas = listaTareas.querySelectorAll("input:checked");
+    return [...casillas].map(function (casilla) {
+        return Number(casilla.id.replace("tarea-", ""));
+    });
+}
+
+// Finaliza las marcadas. Las que ya están finalizadas se dejan como están.
+function finalizarMarcadas() {
+    const ids = idsMarcados();
+    borrarAvisos();
+    if (ids.length === 0) {
+        avisoFinalizar.textContent = "Selecciona al menos una tarea";
+        return;
+    }
+
+    for (const id of ids) {
+        const tarea = tareas.find(function (item) {
+            return item.id === id;
+        });
+        if (!tarea || tarea.estado === "finalizada") {
+            continue;
+        }
+        tareas = finalizarTarea(tareas, id);
+    }
+
+    actualizarPantalla();
+}
+
+// Quita de la lista las tareas marcadas.
+function eliminarMarcadas() {
+    const ids = idsMarcados();
+    borrarAvisos();
+    if (ids.length === 0) {
+        avisoEliminar.textContent = "Selecciona al menos una tarea";
+        return;
+    }
+
+    for (const id of ids) {
+        tareas = eliminarTarea(tareas, id);
+    }
+
+    actualizarPantalla();
+}
+
 // Al enviar: no recargar, intentar crear la tarea y, si falla, mostrar el error.
 formulario.addEventListener("submit", function (evento) {
     evento.preventDefault();
+    borrarAvisos();
 
     try {
         tareas = crearTarea(tareas, leerFormulario());
-        mostrarError("");
         formulario.reset();
         actualizarPantalla();
     } catch (error) {
         mostrarError(error.message);
     }
 });
+
+document.querySelector("#boton-finalizar").addEventListener("click", finalizarMarcadas);
+document.querySelector("#boton-eliminar").addEventListener("click", eliminarMarcadas);
 
 // Al cargar, la lista está vacía y las estadísticas deben mostrarlo.
 actualizarPantalla();

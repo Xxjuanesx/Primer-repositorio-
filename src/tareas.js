@@ -80,6 +80,16 @@ function devolverEstado(tareas, id) {
   return tareas.map((item) => (item.id === id ? { ...item, estado: "pendiente" } : item));
 }
 
+// Devuelve un array nuevo sin la tarea de ese id.
+function eliminarTarea(tareas, id) {
+  const existe = tareas.some((item) => item.id === id);
+  if (!existe) {
+    throw new Error("No se puede eliminar una tarea que no existe.");
+  }
+
+  return tareas.filter((item) => item.id !== id);
+}
+
 function fechaDeHoy() {
   const hoy = new Date();
   const mes = String(hoy.getMonth() + 1).padStart(2, "0");
@@ -98,5 +108,5 @@ function esFecha(texto) {
 }
 
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { crearTarea, calcularEstadisticas, finalizarTarea, devolverEstado };
+  module.exports = { crearTarea, calcularEstadisticas, finalizarTarea, devolverEstado, eliminarTarea };
 }
