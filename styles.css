@@ -230,3 +230,8 @@ input[type="checkbox"]:focus {
     margin: 0.35rem 0 0.5rem;
     color: #ffb4b4;
 }
+
+#lista-vacia {
+    margin: 0.4rem 0 0.8rem;
+    color: var(--texto-suave);
+}

@@ -33,6 +33,9 @@ const plantillaTarea = document.querySelector("#plantilla-tarea");
 const mensajeError = document.querySelector("#mensaje-error");
 const avisoEliminar = document.querySelector("#aviso-eliminar");
 const avisoFinalizar = document.querySelector("#aviso-finalizar");
+const botonFiltro = document.querySelector("[aria-controls='filtro-tareas']");
+const filtroTareas = document.querySelector("#filtro-tareas");
+const listaVacia = document.querySelector("#lista-vacia");
 
 // Lee los campos del formulario y los deja en el objeto que espera crearTarea.
 function leerFormulario() {
@@ -44,11 +47,35 @@ function leerFormulario() {
     };
 }
 
-// Dibuja una fila por cada tarea, copiando la plantilla del HTML.
-function pintarLista() {
-    listaTareas.replaceChildren();
+// Lee el radio marcado. No modifica las tareas.
+function filtroElegido() {
+    const marcado = document.querySelector("input[name='casillas']:checked");
+    return marcado ? marcado.id : "todas";
+}
 
-    for (const tarea of tareas) {
+// Devuelve las tareas que toca dibujar, sin cambiar el array original.
+function tareasVisibles() {
+    const filtro = filtroElegido();
+    if (filtro === "pendientes") {
+        return tareas.filter(function (tarea) {
+            return tarea.estado === "pendiente";
+        });
+    }
+    if (filtro === "finalizadas") {
+        return tareas.filter(function (tarea) {
+            return tarea.estado === "finalizada";
+        });
+    }
+    return tareas;
+}
+
+// Dibuja una fila por cada tarea visible, copiando la plantilla del HTML.
+function pintarLista() {
+    const visibles = tareasVisibles();
+    listaTareas.replaceChildren();
+    listaVacia.hidden = visibles.length > 0;
+
+    for (const tarea of visibles) {
         const fila = plantillaTarea.content.cloneNode(true);
         const casilla = fila.querySelector("input");
         const etiqueta = fila.querySelector("label");
@@ -158,6 +185,14 @@ formulario.addEventListener("submit", function (evento) {
 
 document.querySelector("#boton-finalizar").addEventListener("click", finalizarMarcadas);
 document.querySelector("#boton-eliminar").addEventListener("click", eliminarMarcadas);
+
+// El botón Filtro muestra y oculta los radios. El radio marcado no se cambia.
+botonFiltro.addEventListener("click", function () {
+    filtroTareas.hidden = !filtroTareas.hidden;
+    botonFiltro.setAttribute("aria-expanded", String(!filtroTareas.hidden));
+});
+
+filtroTareas.addEventListener("change", pintarLista);
 
 // Al abrir la página, se recuperan las tareas guardadas y se pintan.
 tareas = cargarTareas();

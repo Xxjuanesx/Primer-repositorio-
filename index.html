@@ -16,8 +16,8 @@
     <main>
         <section>
             <h2>Tareas</h2>
-            <button>Filtro</button>
-            <fieldset>
+            <button aria-expanded="false" aria-controls="filtro-tareas">Filtro</button>
+            <fieldset id="filtro-tareas" hidden>
                 <legend>Marcada</legend>
 
                 <input type="radio" id="todas" name="casillas" checked>
@@ -37,6 +37,7 @@
                 <legend>Selecciona una o varias tareas</legend>
                 <ul id="lista-tareas">
                 </ul>
+                <p id="lista-vacia" hidden>No hay tareas en este filtro</p>
                 <button id="boton-finalizar">Finalizar</button>
                 <p id="aviso-finalizar" role="alert"></p>
             </fieldset>
