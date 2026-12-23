@@ -30,7 +30,7 @@
                 <label for="finalizadas">Tareas finalizadas</label>
 
             </fieldset>
-            <button>Añadir</button>
+            <button id="boton-anadir" aria-expanded="false" aria-controls="seccion-formulario">Añadir</button>
             <button id="boton-eliminar">Eliminar</button>
             <p id="aviso-eliminar" role="alert"></p>
             <fieldset>
@@ -61,7 +61,7 @@
             </dl>
 
         </aside>
-        <section>
+        <section id="seccion-formulario" hidden>
             <h2>Formulario de Añadir</h2>
             <form>
                 <label for="tareanombre">Nombre tarea:</label>
@@ -81,32 +81,33 @@
             </form>
             <p id="mensaje-error" role="alert"></p>
         </section>
-        <section>
-            <h2> Primera tarea</h2>
-            <dl>
-
-                <dt>Estado</dt>
-                <dd>Pendiente</dd>
-
-
-                <dt>Fecha inicio</dt>
-                <dd>01/12/2026</dd>
-
-                <dt>Fecha fin</dt>
-                <dd>15/12/2026</dd>
-
-                <dt>Detalles de la tarea</dt>
-                <dd>Deberás realizar una revisión del último script que te hemos enviado y también tendrás que
-                    redactar un correo para el departamento de ventas.</dd>
-
-            </dl>
-
+        <section id="seccion-detalles">
+            <h2>Detalles de la tarea</h2>
+            <div id="detalles-tareas"></div>
         </section>
     </main>
     <template id="plantilla-tarea">
         <li><input type="checkbox">
             <label>Primera tarea</label>
         </li>
+    </template>
+    <template id="plantilla-detalle">
+        <article>
+            <h3></h3>
+            <dl>
+                <dt>Estado</dt>
+                <dd></dd>
+
+                <dt>Fecha inicio</dt>
+                <dd></dd>
+
+                <dt>Fecha fin</dt>
+                <dd></dd>
+
+                <dt>Detalles de la tarea</dt>
+                <dd></dd>
+            </dl>
+        </article>
     </template>
     <script src="src/tareas.js"></script>
     <script src="app.js"></script>
