@@ -36,6 +36,10 @@ const avisoFinalizar = document.querySelector("#aviso-finalizar");
 const botonFiltro = document.querySelector("[aria-controls='filtro-tareas']");
 const filtroTareas = document.querySelector("#filtro-tareas");
 const listaVacia = document.querySelector("#lista-vacia");
+const botonAnadir = document.querySelector("#boton-anadir");
+const seccionFormulario = document.querySelector("#seccion-formulario");
+const detallesTareas = document.querySelector("#detalles-tareas");
+const plantillaDetalle = document.querySelector("#plantilla-detalle");
 
 // Lee los campos del formulario y los deja en el objeto que espera crearTarea.
 function leerFormulario() {
@@ -91,6 +95,45 @@ function pintarLista() {
         }
 
         listaTareas.appendChild(fila);
+    }
+
+    pintarDetalles();
+}
+
+// Pasa una fecha AAAA-MM-DD a dd/mm/aaaa.
+function fechaVisible(fecha) {
+    const partes = fecha.split("-");
+    return partes[2] + "/" + partes[1] + "/" + partes[0];
+}
+
+// Muestra los datos de las tareas marcadas, en el mismo orden que la lista.
+function pintarDetalles() {
+    const ids = idsMarcados();
+    detallesTareas.replaceChildren();
+
+    if (ids.length === 0) {
+        const aviso = document.createElement("p");
+        aviso.textContent = "Selecciona una tarea para ver sus detalles";
+        detallesTareas.appendChild(aviso);
+        return;
+    }
+
+    for (const id of ids) {
+        const tarea = tareas.find(function (item) {
+            return item.id === id;
+        });
+        if (!tarea) {
+            continue;
+        }
+
+        const bloque = plantillaDetalle.content.cloneNode(true);
+        const campos = bloque.querySelectorAll("dd");
+        bloque.querySelector("h3").textContent = tarea.nombre;
+        campos[0].textContent = tarea.estado === "finalizada" ? "Finalizada" : "Pendiente";
+        campos[1].textContent = fechaVisible(tarea.fechaInicio);
+        campos[2].textContent = fechaVisible(tarea.fechaFin);
+        campos[3].textContent = tarea.detalles ? tarea.detalles : "Sin detalles";
+        detallesTareas.appendChild(bloque);
     }
 }
 
@@ -168,6 +211,15 @@ function eliminarMarcadas() {
     actualizarPantalla();
 }
 
+// Muestra u oculta el formulario. Al abrirlo, el foco va al nombre.
+function mostrarFormulario(abierto) {
+    seccionFormulario.hidden = !abierto;
+    botonAnadir.setAttribute("aria-expanded", String(abierto));
+    if (abierto) {
+        document.querySelector("#tareanombre").focus();
+    }
+}
+
 // Al enviar: no recargar, intentar crear la tarea y, si falla, mostrar el error.
 formulario.addEventListener("submit", function (evento) {
     evento.preventDefault();
@@ -178,6 +230,7 @@ formulario.addEventListener("submit", function (evento) {
         formulario.reset();
         guardarTareas();
         actualizarPantalla();
+        mostrarFormulario(false);
     } catch (error) {
         mostrarError(error.message);
     }
@@ -186,6 +239,11 @@ formulario.addEventListener("submit", function (evento) {
 document.querySelector("#boton-finalizar").addEventListener("click", finalizarMarcadas);
 document.querySelector("#boton-eliminar").addEventListener("click", eliminarMarcadas);
 
+// El botón Añadir muestra y oculta el formulario.
+botonAnadir.addEventListener("click", function () {
+    mostrarFormulario(seccionFormulario.hidden);
+});
+
 // El botón Filtro muestra y oculta los radios. El radio marcado no se cambia.
 botonFiltro.addEventListener("click", function () {
     filtroTareas.hidden = !filtroTareas.hidden;
@@ -193,6 +251,7 @@ botonFiltro.addEventListener("click", function () {
 });
 
 filtroTareas.addEventListener("change", pintarLista);
+listaTareas.addEventListener("change", pintarDetalles);
 
 // Al abrir la página, se recuperan las tareas guardadas y se pintan.
 tareas = cargarTareas();

@@ -235,3 +235,11 @@ input[type="checkbox"]:focus {
     margin: 0.4rem 0 0.8rem;
     color: var(--texto-suave);
 }
+
+#seccion-formulario[hidden] + #seccion-detalles {
+    flex: 1 1 100%;
+}
+
+#detalles-tareas article + article {
+    margin-top: 1rem;
+}
