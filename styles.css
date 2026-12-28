@@ -243,3 +243,20 @@ input[type="checkbox"]:focus {
 #detalles-tareas article + article {
     margin-top: 1rem;
 }
+
+/* El menú del filtro flota bajo el botón y no empuja el resto de la página. */
+#grupo-filtro {
+    position: relative;
+    display: inline-block;
+    vertical-align: top;
+}
+
+#filtro-tareas {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 2;
+    width: max-content;
+    max-width: min(28rem, calc(100vw - 3rem));
+    background: var(--fondo-panel);
+}
