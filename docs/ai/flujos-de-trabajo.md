@@ -74,3 +74,17 @@
 Precaución: el agente puede cambiar más de lo que pido (tocó los mensajes de error de `crearTarea`), así que reviso siempre el cambio antes de aceptarlo.
 
 Con el cuarto prompt el agente cambio dos archivos a la vez que fueron index.html y styles.css, luego para revisar que realizo correctamente el promt con las instrucciones que se le dio use el comando git --no-pager diff index.html.
+
+## CÓMO TRABAJÉ CON EL AGENTE
+
+1. Le paso los prompts al agente, esos prompts siempre tienen un contexto, una tarea y unas reglas.
+
+2. Reviso la lista de cambios que el agente.
+
+3. Uso ``git --no-pager diff`` para ver qué cambios hizo, siempre reviso el resultado viendo que cumple con las reglas por ejemplo no cambia ningún id ni name.
+
+4. Pruebo en el navegador si los cambios estan bien y que funcione.
+
+5. Si todo esta bien pincho Keep All que le dice al editor ``acepto estos cambios`` .
+
+6. El ``git add`` luego el commit y por último el Pull Request.
