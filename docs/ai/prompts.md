@@ -282,3 +282,38 @@ Reglas:
 - En styles.css solo puedes añadir reglas nuevas al final.
 - Código sencillo y comentarios breves en español.
 - Antes de editar, dime en una lista corta qué vas a cambiar en cada archivo.
+
+## ANÁLISIS DE TAREAS.JS
+
+Contexto: TaskFlow, app de tareas en HTML, CSS y JavaScript puro. Archivos: @src/tareas.js y @app.js. tareas.js tiene la lógica de las tareas (crearTarea, calcularEstadisticas, finalizarTarea, devolverEstado, eliminarTarea y dos funciones auxiliares). app.js las usa y enseña en pantalla el mensaje de los errores que lanzan.
+
+Tarea (solo análisis, no edites nada):
+
+1. Dime qué código se repite entre las funciones de tareas.js y se podría reunir en una función auxiliar.
+2. Dime qué validaciones faltan. Piensa, por ejemplo, en qué pasa si `tareas` no es un array, si `id` no es un número, si `nombre` no es un texto o si `datos` no llega.
+3. Propón de 3 a 5 mejoras (refactor o validación), ordenadas de más a menos útil. Para cada una, dime en una frase qué gana el código y qué riesgo tiene de romper algo.
+
+Reglas:
+
+- No modifiques ningún archivo.
+- Ninguna mejora que propongas puede cambiar el texto de los mensajes de error actuales, ni lo que devuelve cada función, ni su nombre, porque app.js depende de ellos.
+- Responde en español, con listas cortas y sin pegar código largo.
+
+## REFACTOR Y VALIDACIONES DE TAREAS.JS
+
+Contexto: TaskFlow, app de tareas en HTML, CSS y JavaScript puro. Archivos: @src/tareas.js, @app.js y @docs/ai/comparativa.md (ahí están los 12 casos de prueba de las funciones).
+
+Tarea:
+
+1. Antes de editar, ejecuta los 12 casos de comparativa.md contra src/tareas.js y dime si pasan todos.
+2. Validaciones: al entrar en cada función, si `tareas` no es un array, lanza un Error con un mensaje claro en español. En crearTarea, si `datos` no llega, trátalo como un objeto vacío para que salte el error actual del nombre.
+3. Refactor: reúne la búsqueda por `id` de finalizarTarea, devolverEstado y eliminarTarea en una función auxiliar, y haz que las tres la usen. Mantén el orden actual de las comprobaciones y exporta lo mismo que ahora.
+4. Al terminar, vuelve a ejecutar los 12 casos y dime el resultado.
+
+Reglas:
+
+- No cambies los mensajes de error actuales, ni lo que devuelve cada función, ni sus nombres, porque app.js depende de ellos.
+- No modifiques app.js, styles.css, index.html ni docs.
+- Si necesitas un script para probar, créalo fuera del repositorio o bórralo al terminar.
+- Código sencillo, funciones pequeñas y comentarios breves en español.
+- Antes de editar, dime en una lista corta qué vas a cambiar, incluido el texto de los mensajes de error nuevos.
