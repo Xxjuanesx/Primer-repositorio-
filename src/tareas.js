@@ -1,16 +1,19 @@
 // Crea una tarea y devuelve un array nuevo. El array original no se modifica.
 function crearTarea(tareas, datos) {
-  const nombre = typeof datos?.nombre === "string" ? datos.nombre.trim() : "";
+  comprobarLista(tareas);
+  const entrada = datos ?? {};
+
+  const nombre = typeof entrada.nombre === "string" ? entrada.nombre.trim() : "";
   if (!nombre) {
     throw new Error("El nombre de la tarea es obligatorio y no puede estar vacío.");
   }
 
-  const fechaInicio = datos.fechaInicio ? datos.fechaInicio : fechaDeHoy();
+  const fechaInicio = entrada.fechaInicio ? entrada.fechaInicio : fechaDeHoy();
   if (!esFecha(fechaInicio)) {
     throw new Error("La fecha de inicio debe ser una fecha real con formato AAAA-MM-DD.");
   }
 
-  const fechaFin = datos.fechaFin;
+  const fechaFin = entrada.fechaFin;
   if (!fechaFin) {
     throw new Error("La fecha de fin es obligatoria.");
   }
@@ -21,7 +24,7 @@ function crearTarea(tareas, datos) {
     throw new Error("La fecha de fin no puede ser anterior a la fecha de inicio.");
   }
 
-  const detalles = datos.detalles ?? "";
+  const detalles = entrada.detalles ?? "";
   if (typeof detalles !== "string" || detalles.length > 500) {
     throw new Error("Los detalles no pueden superar los 500 caracteres.");
   }
@@ -44,6 +47,7 @@ function crearTarea(tareas, datos) {
 
 // Devuelve total, pendientes, finalizadas y el porcentaje de finalizadas (entero).
 function calcularEstadisticas(tareas) {
+  comprobarLista(tareas);
   const total = tareas.length;
   const pendientes = tareas.filter((tarea) => tarea.estado === "pendiente").length;
   const finalizadas = tareas.filter((tarea) => tarea.estado === "finalizada").length;
@@ -54,7 +58,8 @@ function calcularEstadisticas(tareas) {
 
 // Devuelve un array nuevo con esa tarea en estado "finalizada". Primero el id, luego el estado.
 function finalizarTarea(tareas, id) {
-  const tarea = tareas.find((item) => item.id === id);
+  comprobarLista(tareas);
+  const tarea = buscarTarea(tareas, id);
   if (!tarea) {
     throw new Error("No se puede modificar una tarea que no existe.");
   }
@@ -67,7 +72,8 @@ function finalizarTarea(tareas, id) {
 
 // Devuelve un array nuevo con esa tarea en estado "pendiente". Primero el id, luego el estado.
 function devolverEstado(tareas, id) {
-  const tarea = tareas.find((item) => item.id === id);
+  comprobarLista(tareas);
+  const tarea = buscarTarea(tareas, id);
   if (!tarea) {
     throw new Error("No se puede modificar una tarea que no existe.");
   }
@@ -82,12 +88,25 @@ function devolverEstado(tareas, id) {
 
 // Devuelve un array nuevo sin la tarea de ese id.
 function eliminarTarea(tareas, id) {
-  const existe = tareas.some((item) => item.id === id);
-  if (!existe) {
+  comprobarLista(tareas);
+  const tarea = buscarTarea(tareas, id);
+  if (!tarea) {
     throw new Error("No se puede eliminar una tarea que no existe.");
   }
 
   return tareas.filter((item) => item.id !== id);
+}
+
+// Lanza un error si la lista de tareas no es un array.
+function comprobarLista(tareas) {
+  if (!Array.isArray(tareas)) {
+    throw new Error("Las tareas tienen que ser una lista.");
+  }
+}
+
+// Busca una tarea por id. Quien llama decide el mensaje si no existe.
+function buscarTarea(tareas, id) {
+  return tareas.find((item) => item.id === id);
 }
 
 function fechaDeHoy() {
