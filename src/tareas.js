@@ -1,4 +1,27 @@
-// Crea una tarea y devuelve un array nuevo. El array original no se modifica.
+/**
+ * Una tarea guardada.
+ * @typedef {Object} Tarea
+ * @property {number} id Identificador único dentro de la lista.
+ * @property {string} nombre Nombre de la tarea, sin espacios al principio ni al final.
+ * @property {string} fechaInicio Fecha de inicio, texto con formato AAAA-MM-DD.
+ * @property {string} fechaFin Fecha de fin, texto con formato AAAA-MM-DD.
+ * @property {string} detalles Texto libre, como máximo 500 caracteres.
+ * @property {"pendiente" | "finalizada"} estado Estado de la tarea.
+ */
+
+/**
+ * Crea una tarea pendiente y devuelve un array nuevo, sin modificar el original.
+ * @param {Tarea[]} tareas Tareas que ya existen.
+ * @param {{ nombre?: string, fechaInicio?: string, fechaFin?: string, detalles?: string }} [datos] Datos de la tarea nueva. Si no llega, se usa un objeto vacío.
+ * @returns {Tarea[]} La lista anterior más la tarea nueva.
+ * @throws {Error} Si `tareas` no es un array: "Las tareas tienen que ser una lista."
+ * @throws {Error} Si el nombre falta, no es texto o queda vacío al recortar espacios: "El nombre de la tarea es obligatorio y no puede estar vacío."
+ * @throws {Error} Si la fecha de inicio no es una fecha real AAAA-MM-DD: "La fecha de inicio debe ser una fecha real con formato AAAA-MM-DD."
+ * @throws {Error} Si falta la fecha de fin: "La fecha de fin es obligatoria."
+ * @throws {Error} Si la fecha de fin no es una fecha real AAAA-MM-DD: "La fecha de fin debe ser una fecha real con formato AAAA-MM-DD."
+ * @throws {Error} Si la fecha de fin es anterior a la de inicio: "La fecha de fin no puede ser anterior a la fecha de inicio."
+ * @throws {Error} Si los detalles no son texto o superan 500 caracteres: "Los detalles no pueden superar los 500 caracteres."
+ */
 function crearTarea(tareas, datos) {
   comprobarLista(tareas);
   const entrada = datos ?? {};
@@ -45,7 +68,12 @@ function crearTarea(tareas, datos) {
   ];
 }
 
-// Devuelve total, pendientes, finalizadas y el porcentaje de finalizadas (entero).
+/**
+ * Cuenta las tareas y el porcentaje de finalizadas, redondeado al entero más cercano.
+ * @param {Tarea[]} tareas Lista de tareas. Puede estar vacía.
+ * @returns {{ total: number, pendientes: number, finalizadas: number, porcentaje: number }} Total, pendientes, finalizadas y porcentaje de finalizadas. Si no hay tareas, los cuatro valores son 0.
+ * @throws {Error} Si `tareas` no es un array: "Las tareas tienen que ser una lista."
+ */
 function calcularEstadisticas(tareas) {
   comprobarLista(tareas);
   const total = tareas.length;
@@ -56,7 +84,15 @@ function calcularEstadisticas(tareas) {
   return { total, pendientes, finalizadas, porcentaje };
 }
 
-// Devuelve un array nuevo con esa tarea en estado "finalizada". Primero el id, luego el estado.
+/**
+ * Devuelve un array nuevo con esa tarea en estado "finalizada". Primero comprueba el id y después el estado.
+ * @param {Tarea[]} tareas Lista de tareas.
+ * @param {number} id Id de la tarea que se quiere finalizar.
+ * @returns {Tarea[]} Copia de la lista, con esa tarea finalizada.
+ * @throws {Error} Si `tareas` no es un array: "Las tareas tienen que ser una lista."
+ * @throws {Error} Si el id no existe: "No se puede modificar una tarea que no existe."
+ * @throws {Error} Si la tarea ya está finalizada: "No se puede finalizar una tarea ya finalizada."
+ */
 function finalizarTarea(tareas, id) {
   comprobarLista(tareas);
   const tarea = buscarTarea(tareas, id);
@@ -70,7 +106,15 @@ function finalizarTarea(tareas, id) {
   return tareas.map((item) => (item.id === id ? { ...item, estado: "finalizada" } : item));
 }
 
-// Devuelve un array nuevo con esa tarea en estado "pendiente". Primero el id, luego el estado.
+/**
+ * Devuelve un array nuevo con esa tarea en estado "pendiente". Primero comprueba el id y después el estado.
+ * @param {Tarea[]} tareas Lista de tareas.
+ * @param {number} id Id de la tarea que se quiere devolver a pendiente.
+ * @returns {Tarea[]} Copia de la lista, con esa tarea pendiente.
+ * @throws {Error} Si `tareas` no es un array: "Las tareas tienen que ser una lista."
+ * @throws {Error} Si el id no existe: "No se puede modificar una tarea que no existe."
+ * @throws {Error} Si la tarea no está finalizada: "No se puede devolver a pendiente una tarea que no está finalizada. Se debe usar la opción finalizar."
+ */
 function devolverEstado(tareas, id) {
   comprobarLista(tareas);
   const tarea = buscarTarea(tareas, id);
@@ -86,7 +130,14 @@ function devolverEstado(tareas, id) {
   return tareas.map((item) => (item.id === id ? { ...item, estado: "pendiente" } : item));
 }
 
-// Devuelve un array nuevo sin la tarea de ese id.
+/**
+ * Devuelve un array nuevo sin la tarea de ese id.
+ * @param {Tarea[]} tareas Lista de tareas.
+ * @param {number} id Id de la tarea que se quiere eliminar.
+ * @returns {Tarea[]} Copia de la lista, sin esa tarea.
+ * @throws {Error} Si `tareas` no es un array: "Las tareas tienen que ser una lista."
+ * @throws {Error} Si el id no existe: "No se puede eliminar una tarea que no existe."
+ */
 function eliminarTarea(tareas, id) {
   comprobarLista(tareas);
   const tarea = buscarTarea(tareas, id);
@@ -97,18 +148,32 @@ function eliminarTarea(tareas, id) {
   return tareas.filter((item) => item.id !== id);
 }
 
-// Lanza un error si la lista de tareas no es un array.
+/**
+ * Comprueba que la lista de tareas sea un array.
+ * @param {Tarea[]} tareas Valor que debería ser la lista de tareas.
+ * @returns {void}
+ * @throws {Error} Si `tareas` no es un array: "Las tareas tienen que ser una lista."
+ */
 function comprobarLista(tareas) {
   if (!Array.isArray(tareas)) {
     throw new Error("Las tareas tienen que ser una lista.");
   }
 }
 
-// Busca una tarea por id. Quien llama decide el mensaje si no existe.
+/**
+ * Busca una tarea por id. Si no existe, devuelve undefined y no lanza error.
+ * @param {Tarea[]} tareas Lista de tareas.
+ * @param {number} id Id de la tarea buscada.
+ * @returns {Tarea | undefined} La tarea encontrada, o undefined si no está.
+ */
 function buscarTarea(tareas, id) {
   return tareas.find((item) => item.id === id);
 }
 
+/**
+ * Devuelve la fecha de hoy en hora local, como texto AAAA-MM-DD.
+ * @returns {string} La fecha de hoy.
+ */
 function fechaDeHoy() {
   const hoy = new Date();
   const mes = String(hoy.getMonth() + 1).padStart(2, "0");
@@ -116,6 +181,11 @@ function fechaDeHoy() {
   return `${hoy.getFullYear()}-${mes}-${dia}`;
 }
 
+/**
+ * Comprueba que un texto sea una fecha real con formato AAAA-MM-DD.
+ * @param {string} texto Texto que se quiere comprobar.
+ * @returns {boolean} true si el día, el mes y el año existen; false si el formato o la fecha no valen.
+ */
 function esFecha(texto) {
   if (typeof texto !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(texto)) {
     return false;
