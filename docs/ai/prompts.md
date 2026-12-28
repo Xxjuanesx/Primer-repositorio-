@@ -317,3 +317,21 @@ Reglas:
 - Si necesitas un script para probar, créalo fuera del repositorio o bórralo al terminar.
 - Código sencillo, funciones pequeñas y comentarios breves en español.
 - Antes de editar, dime en una lista corta qué vas a cambiar, incluido el texto de los mensajes de error nuevos.
+
+## DOCUMENTACIÓN JSDOC
+
+Contexto: TaskFlow, app de tareas en HTML, CSS y JavaScript puro. Archivo: @src/tareas.js. Cada tarea es un objeto con id, nombre, fechaInicio, fechaFin (texto AAAA-MM-DD), detalles y estado ("pendiente" o "finalizada").
+
+Tarea:
+
+1. Añade documentación JSDoc en español a todas las funciones de tareas.js (crearTarea, calcularEstadisticas, finalizarTarea, devolverEstado, eliminarTarea, comprobarLista, buscarTarea, fechaDeHoy y esFecha).
+2. Cada bloque lleva: una frase de qué hace la función, un @param por parámetro (con su tipo y qué es), un @returns (con su tipo) y un @throws por cada error que puede lanzar (cuándo y con qué mensaje).
+3. Define el tipo Tarea una sola vez con @typedef (con @property para cada campo) y úsalo en los @param y @returns.
+4. Si una función ya tiene un comentario corto encima, sustitúyelo por su JSDoc para no tener los dos.
+5. Al terminar, ejecuta los 12 casos de @docs/ai/comparativa.md y dime que siguen pasando.
+
+Reglas:
+
+- Solo comentarios: no cambies ninguna línea de código, ni los mensajes de error, ni lo que se exporta.
+- No modifiques ningún otro archivo.
+- Antes de editar, dime en una lista corta qué vas a cambiar.
